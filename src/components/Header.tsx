@@ -26,7 +26,8 @@ export const MobileHeader = () => {
       </View>
 
       <View style={styles.rowHeaderLinks}>
-        <NavLinks dispText={Platform.OS === 'web'} />
+        {/* 3項目の文字まで並べると狭い画面で切れるので、そのときはアイコンだけにする */}
+        <NavLinks dispText={Platform.OS === 'web' && width >= 440} />
       </View>
     </View>
   );

@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
-import { useTheme } from "expo-router/react-navigation";
+import { useTheme } from 'expo-router/react-navigation';
+import { Link } from 'expo-router';
 
 import Github from '@assets/svg/github.svg';
 import Email from '@assets/svg/mail.svg';
@@ -24,9 +25,9 @@ export const Footer = () => {
           <Github width={32} height={32} fill={color} />
         </ExternalLink>
 
-        <ExternalLink href='mailto:sgym.snk@gmai.com'>
+        <Link href='/contact'>
           <Email width={32} height={32} fill={color} />
-        </ExternalLink>
+        </Link>
       </View>
 
       <NativeText style={{ color }}>Powered by Expo</NativeText>

@@ -12,7 +12,7 @@
     "lint:fix": "oxlint . --fix",
     "fmt": "oxfmt .",
     "fmt:check": "oxfmt . --check",
-    "publish:web": "bun rss && expo export -p web",
+    "publish:web": "bun rss && expo export -p web --clear",
     "preview:web": "bunx serve dist",
     "rss": "bunx tsx ./src/scripts/rss.ts",
     "rss:node": "node -r esbuild-register ./src/scripts/rss.ts",

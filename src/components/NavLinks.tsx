@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { useTheme } from "expo-router/react-navigation";
+import { useTheme } from 'expo-router/react-navigation';
 import { Link } from 'expo-router';
 
 import { Icon, IconName } from './Icon';
@@ -11,6 +11,7 @@ export const NavLinks = ({ dispIcon = true, dispText = true }: { dispIcon?: bool
     <>
       <NavLink to={'/development'} description='Development' name={'project'} dispIcon={dispIcon} dispText={dispText} />
       <NavLink to={'/blog'} description='Blog' name={'blog'} dispIcon={dispIcon} dispText={dispText} />
+      <NavLink to={'/contact'} description='Contact' name={'mail'} dispIcon={dispIcon} dispText={dispText} />
     </>
   );
 };
