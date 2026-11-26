@@ -58,10 +58,20 @@ const cleanSubjectName = (value: string) =>
     .join('')
     .trim();
 
+/** 送信者の IP（Vercel が付ける x-forwarded-for の先頭） */
+const getRemoteIp = (request: Request) => request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+
 /** Cloudflare に Turnstile のトークンを問い合わせ、通ったら true */
-const verifyTurnstile = async (token: string, secret: string, request: Request) => {
-  const form = new URLSearchParams({ secret, response: token });
-  const remoteIp = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+const verifyTurnstile = async ({
+  formToken,
+  secret,
+  remoteIp,
+}: {
+  formToken: string;
+  secret: string;
+  remoteIp?: string;
+}) => {
+  const form = new URLSearchParams({ response: formToken, secret });
 
   if (remoteIp) {
     form.set('remoteip', remoteIp);
@@ -81,7 +91,7 @@ const verifyTurnstile = async (token: string, secret: string, request: Request) 
   }
 };
 
-const buildMailText = (input: ContactInput, request: Request) => {
+const buildMailText = ({ input, userAgent }: { input: ContactInput; userAgent: string }) => {
   const sentAt = new Intl.DateTimeFormat('ja-JP', {
     timeZone: 'Asia/Tokyo',
     dateStyle: 'long',
@@ -93,7 +103,7 @@ const buildMailText = (input: ContactInput, request: Request) => {
     `メールアドレス: ${input.email}`,
     `対象アプリ: ${appLabel(input.app)}`,
     `送信日時: ${sentAt}`,
-    `User-Agent: ${request.headers.get('user-agent') ?? '不明'}`,
+    `User-Agent: ${userAgent}`,
     '',
     'お問い合わせ内容:',
     input.message,
@@ -101,7 +111,7 @@ const buildMailText = (input: ContactInput, request: Request) => {
 };
 
 /** Resend で support@ に送る。送れたら true（ログには個人情報を出さない） */
-const sendMail = async (input: ContactInput, apiKey: string, request: Request) => {
+const sendMail = async ({ input, apiKey, userAgent }: { input: ContactInput; apiKey: string; userAgent: string }) => {
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -114,7 +124,7 @@ const sendMail = async (input: ContactInput, apiKey: string, request: Request) =
         to: MAIL_TO,
         reply_to: input.email,
         subject: `[${appLabel(input.app)}] ${cleanSubjectName(input.name)} さんからのお問い合わせ`,
-        text: buildMailText(input, request),
+        text: buildMailText({ input, userAgent }),
       }),
     });
 
@@ -157,11 +167,23 @@ export async function POST(request: Request): Promise<Response> {
     return jsonResponse(500, { ok: false, error: 'server_misconfigured' });
   }
 
-  if (!(await verifyTurnstile(input.turnstileToken, secret, request))) {
+  const passed = await verifyTurnstile({
+    formToken: input.turnstileToken,
+    secret,
+    remoteIp: getRemoteIp(request),
+  });
+
+  if (!passed) {
     return jsonResponse(403, { ok: false, error: 'turnstile_failed' });
   }
 
-  if (!(await sendMail(input, apiKey, request))) {
+  const sent = await sendMail({
+    input,
+    apiKey,
+    userAgent: request.headers.get('user-agent') ?? '不明',
+  });
+
+  if (!sent) {
     return jsonResponse(502, { ok: false, error: 'send_failed' });
   }
 

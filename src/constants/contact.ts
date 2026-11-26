@@ -1,6 +1,9 @@
 export const CONTACT_APPS = [
-  { value: 'hashima-bus', label: 'はしまバス' },
-  { value: 'coloring-book', label: '塗り絵メーカー' },
+  { value: 'hashimawarumap', label: 'はしまバス' },
+  { value: 'coloringbookapp', label: '塗り絵メーカー' },
+  { value: 'quizapp', label: 'my クイズ' },
+  { value: 'geotask', label: 'GeoTask' },
+  { value: 'handwritten', label: 'メモリス' },
   { value: 'other', label: 'その他' },
 ] as const;
 
