@@ -1,5 +1,15 @@
 [
   {
+    "name": "はしまバス",
+    "description": "羽島市コミュニティバス（はしまわる線・南部線）などの時刻表と走行経路から、バスがいまどのあたりを走っているかを推定して地図に表示する非公式アプリです。高齢の方にも使ってもらえるよう、文字の大きさやふりがなを切り替えられるようにしました。よく使うバス停を登録すると、次の便をすぐ確認できます。",
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1b/63/92/1b6392d3-ebaa-85c4-500c-61eae7051b90/AppIcon-0-0-1x_U007epad-0-1-85-220.png/217x0w.webp",
+    "stores": {
+      "ios": "https://apps.apple.com/jp/app/%E3%81%AF%E3%81%97%E3%81%BE%E3%83%90%E3%82%B9/id6836825964",
+      "android": "https://play.google.com/store/apps/details?id=com.hiroapp.hashimawarumap"
+    },
+    "technology": ["react-native", "expo", "expo-router", "maplibre", "gtfs", "heroui-native", "zustand", "mmkv"]
+  },
+  {
     "name": "塗り絵メーカー",
     "description": "写真を塗り絵にして遊ぶことができるアプリです。子供に塗り絵台紙を書いてとよく言われるのが大変で、アプリにしました(笑)。よくポ〇モ〇図鑑をキャプチャして簡単に塗り絵にしてます。",
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/e4/c5/a9e4c5f1-f52b-880e-f6e8-5eb85bf28ee6/AppIcon-0-0-1x_U007epad-0-85-220.png/217x0w.webp",
