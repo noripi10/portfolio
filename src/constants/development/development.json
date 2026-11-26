@@ -1,6 +1,7 @@
 [
   {
     "name": "はしまバス",
+    "slug": "hashima-bus",
     "description": "羽島市コミュニティバス（はしまわる線・南部線）などの時刻表と走行経路から、バスがいまどのあたりを走っているかを推定して地図に表示する非公式アプリです。高齢の方にも使ってもらえるよう、文字の大きさやふりがなを切り替えられるようにしました。よく使うバス停を登録すると、次の便をすぐ確認できます。",
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1b/63/92/1b6392d3-ebaa-85c4-500c-61eae7051b90/AppIcon-0-0-1x_U007epad-0-1-85-220.png/217x0w.webp",
     "stores": {
@@ -11,6 +12,7 @@
   },
   {
     "name": "塗り絵メーカー",
+    "slug": "nurie-maker",
     "description": "写真を塗り絵にして遊ぶことができるアプリです。子供に塗り絵台紙を書いてとよく言われるのが大変で、アプリにしました(笑)。よくポ〇モ〇図鑑をキャプチャして簡単に塗り絵にしてます。",
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/e4/c5/a9e4c5f1-f52b-880e-f6e8-5eb85bf28ee6/AppIcon-0-0-1x_U007epad-0-85-220.png/217x0w.webp",
     "stores": {
@@ -20,6 +22,7 @@
   },
   {
     "name": "my クイズ",
+    "slug": "my-quiz",
     "description": "自作クイズアプリです。普通のクイズとは違い作成したクイズに声で回答します。モチベーションは小さい子供は４択などからの回答は難しいので、声を出してであれば回答することができると考え作成しました。実際自分の子供は楽しんでくれています!!!",
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/97/f9/af/97f9af53-3a35-625e-30b9-a7fd56d3c855/AppIcon-1x_U007epad-85-220.png/217x0w.webp",
     "stores": {
@@ -38,6 +41,7 @@
   },
   {
     "name": "GeoTask",
+    "slug": "geotask",
     "description": "タスク管理アプリです。ジオフェンシグによる位置情報とプッシュ通知連携を行っています。写真を登録しておくとプッシュ通知にも表示できます。外部サービス連携(RestAPI)もプッシュ通知時に連携できます。",
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/59/d4/f6/59d4f684-c137-0b37-42e5-368ef4424d87/AppIcon-1x_U007emarketing-0-7-0-85-220.png/217x0w.webp",
     "stores": {
@@ -47,6 +51,7 @@
   },
   {
     "name": "ウェザリス",
+    "slug": "weatheris",
     "description": "天気予報アプリです。OpenWeatherMap APIを使用して天気予報を取得しています。",
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple125/v4/10/46/14/104614ea-fbcd-1b09-6de7-51ce2a8c769e/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/217x0w.webp",
     "stores": {
@@ -56,6 +61,7 @@
   },
   {
     "name": "メモリス",
+    "slug": "memoris",
     "description": "手書きメモを簡単に作成できるメモアプリです。メモ保存は端末内のみです。Cloudへの保存は不安といった場合に使えます。",
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/62/1a/69/621a69f3-52df-7a1b-1c6d-4971b0abb8b5/AppIcon-1x_U007emarketing-0-7-0-85-220.png/217x0w.webp",
     "stores": {
@@ -66,6 +72,7 @@
   },
   {
     "name": "my-switchbot-controller",
+    "slug": "my-switchbot-controller",
     "description": "Switchbotを操作できるChrome 拡張機能です。スマホアプリからいつも操作していた(起動するのが手間...)のですが、自分は電源ON・OFFくらいしか普段使わないので、自作しました。普段Chromeを使っているので、操作が楽になりました。",
     "url": "https://lh3.googleusercontent.com/Nf1nqEpxsCJsXaQmeLmezEw2Om52JIYPyVaY6hyGgI_FbjMnmFt40RjpJ50Ph0cL9LHsS_n5-0os217QeS-l5tKFwg=w128-h128-e365-rj-sc0x00ffffff",
     "stores": {

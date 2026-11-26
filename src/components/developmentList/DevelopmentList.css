@@ -11,7 +11,7 @@
 
 .card {
   display: grid;
-  grid-row: span 5;
+  grid-row: span 6;
   grid-template-rows: subgrid;
   row-gap: 8px;
   border: solid 1px #333;
@@ -47,6 +47,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+
+.card-policy-links {
+  column-gap: 16px;
+  padding-bottom: 8px;
 }
 
 .card-code {

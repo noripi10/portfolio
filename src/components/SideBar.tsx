@@ -64,7 +64,7 @@ export const SideBar = () => {
           router.push('/');
         }}
       >
-        <NativeText style={[styles.appName, !isLG && { fontSize: 30, fontWeight: '600' }]}>H.S.</NativeText>
+        <NativeText style={[styles.appName, !isLG && { fontSize: 28, fontWeight: '600' }]}>H.S.</NativeText>
       </Pressable>
 
       <Animated.View style={[styles.colHeaderLinks, animatedAlign]}>

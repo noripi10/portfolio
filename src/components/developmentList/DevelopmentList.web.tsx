@@ -1,6 +1,11 @@
+import { Link } from 'expo-router';
+
 import { ExternalLink } from '@/components/ExternalLink';
 import Develop from '@/constants/development/development.json';
+import { APP_POLICIES, POLICY_LABELS, PolicyKind } from '@/constants/development/policies';
 import './DevelopmentList.css';
+
+const POLICY_KINDS: PolicyKind[] = ['privacy', 'terms'];
 
 export const DevelopmentList = () => {
   return (
@@ -38,8 +43,21 @@ export const DevelopmentList = () => {
               </ExternalLink>
             ))}
           </div>
+          <div className='card-list card-policy-links'>
+            {POLICY_KINDS.filter((kind) => APP_POLICIES[item.slug]?.[kind]).map((kind) => (
+              <Link key={kind} href={`/development/${item.slug}/${kind}`} style={policyLinkStyle}>
+                {POLICY_LABELS[kind]}
+              </Link>
+            ))}
+          </div>
         </div>
       ))}
     </div>
   );
 };
+
+const policyLinkStyle = {
+  color: '#8ab4f8',
+  fontSize: 14,
+  textDecorationLine: 'underline',
+} as const;

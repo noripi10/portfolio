@@ -96,7 +96,7 @@ export const ContactForm = ({ initialApp }: { initialApp?: string }) => {
         } as React.CSSProperties
       }
     >
-      <h1>お問い合わせ</h1>
+      <h1>Contact</h1>
       <p>アプリに関するご質問やご意見をお送りください。</p>
 
       <label>
