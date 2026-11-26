@@ -3,6 +3,12 @@
   "outputDirectory": "dist",
   "devCommand": "expo start --web --port $PORT",
   "cleanUrls": true,
-  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path((?!assets/$)[^/].*)/",
+      "destination": "/:path",
+      "permanent": true
+    }
+  ],
   "framework": null
 }

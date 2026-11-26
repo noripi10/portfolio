@@ -48,7 +48,7 @@ export default function RootLayout() {
     pageview(pathname);
   }, [pathname]);
 
-  if (!fontLoaded || fontError) {
+  if (!fontLoaded && !fontError) {
     return null;
   }
 
