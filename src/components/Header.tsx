@@ -1,19 +1,20 @@
-import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { useTheme } from 'expo-router/react-navigation';
 import { Link } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useWidth } from '@/hooks/useWidth';
 import { NavLinks } from './NavLinks';
 import { NativeText } from './Text';
 
 export const MobileHeader = () => {
   const { top } = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, isXS } = useWidth();
   const theme = useTheme();
   const backgroundColor = theme.dark ? 'rgba(0,0,0,0.8)' : 'rgba(224,224,224,0.9)';
 
-  if (width > 640) {
+  if (!isXS) {
     return null;
   }
 

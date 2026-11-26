@@ -4,9 +4,28 @@ test.describe('index page', () => {
   test('displays main content', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle(/H\.S/i);
-    await expect(page.getByText("I'm Hironori Sugiyama")).toBeVisible();
-    await expect(page.getByText('Japan (Gifu)')).toBeVisible();
+    const name = page.getByRole('heading', { level: 1, name: 'Hironori Sugiyama' });
+    await expect(name).toBeVisible();
+    await expect(name).toHaveText('Hironori Sugiyama');
+    await expect(page.getByText('Gifu, Japan')).toBeVisible();
     await expect(page.getByText('Frontend Developer')).toBeVisible();
+    await expect(page.getByRole('img', { name: "Hironori Sugiyama's avatar" })).toBeVisible();
+  });
+
+  test('places the photo below the bio when resized to a 625px mobile viewport', async ({ page }) => {
+    await page.goto('/');
+    const photo = page.getByRole('img', { name: 'Looking out over the ocean from a balcony' });
+    const bio = page.getByText('On the side, I build small apps that make everyday tasks a little easier.');
+    await expect(photo).toBeVisible();
+
+    await page.setViewportSize({ width: 625, height: 1000 });
+    await expect
+      .poll(async () => {
+        const photoTop = await photo.evaluate((el) => el.getBoundingClientRect().top);
+        const bioBottom = await bio.evaluate((el) => el.getBoundingClientRect().bottom);
+        return photoTop - bioBottom;
+      })
+      .toBeGreaterThanOrEqual(0);
   });
 });
 

@@ -1,99 +1,77 @@
 import { useEffect, useRef } from 'react';
-import { StyleSheet } from 'react-native';
-
+import { StyleSheet, View } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 import { Image } from 'expo-image';
 
-import { useWidth } from '@/hooks/useWidth';
-
-export const MainVisual = () => {
-  const { width } = useWidth();
-  const ref = useRef<HTMLDivElement>(null);
+export const MainVisual = ({ stacked }: { stacked: boolean }) => {
+  const frame = useRef<View>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const element = ref.current;
-    if (!element) {
-      return;
-    }
+    const element = frame.current;
+    if (reducedMotion || typeof HTMLElement === 'undefined' || !(element instanceof HTMLElement)) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-    let rect: DOMRect | undefined = undefined;
-
-    const mouseEnterHandler = () => {
+    let bounds: DOMRect | undefined;
+    const enter = () => {
+      bounds = element.getBoundingClientRect();
+      element.style.transition = 'transform 100ms ease-out';
+    };
+    const move = (event: MouseEvent) => {
+      bounds ??= element.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      element.style.transform = `perspective(500px) rotateX(${y * 20}deg) rotateY(${-x * 20}deg) scale(1.05)`;
+    };
+    const reset = () => {
+      element.style.transition = 'transform 200ms ease-out';
       element.style.transform = '';
-      rect = element.getBoundingClientRect();
-      element.style.willChange = 'transform';
     };
-
-    const mouseMoveHandler = (e: MouseEvent) => {
-      if (!rect) {
-        rect = element.getBoundingClientRect();
-      }
-
-      const clientX = e.clientX;
-      const clientY = e.clientY;
-      const centerX = rect.x + rect.width / 2;
-      const centerY = rect.y + rect.height / 2;
-      const endX = rect.x + rect.width;
-      const endY = rect.y + rect.height;
-      const rotateX = -((centerY - clientY) / (endY - centerY)) * 10;
-      const rotateY = ((centerX - clientX) / (endX - centerX)) * 10;
-
-      element.style.transition = 'transform 0.1s ease-in';
-      element.style.transform = `perspective(500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
-    };
-
-    const mouseLeaveHandler = () => {
-      rect = undefined;
-      element.style.transition = 'transform 0.2s cubic-bezier(1, 0.07, 1, 1.025)';
-      element.style.transform = `perspective(500px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
-      setTimeout(() => {
-        if (element) {
-          element.style.transition = '';
-        }
-      }, 600);
-    };
-
-    element.addEventListener('mouseenter', mouseEnterHandler);
-    element.addEventListener('mousemove', mouseMoveHandler);
-    element.addEventListener('mouseleave', mouseLeaveHandler);
-
+    element.addEventListener('mouseenter', enter);
+    element.addEventListener('mousemove', move);
+    element.addEventListener('mouseleave', reset);
     return () => {
-      element.removeEventListener('mouseenter', mouseEnterHandler);
-      element.removeEventListener('mousemove', mouseMoveHandler);
-      element.removeEventListener('mouseleave', mouseLeaveHandler);
+      element.removeEventListener('mouseenter', enter);
+      element.removeEventListener('mousemove', move);
+      element.removeEventListener('mouseleave', reset);
+      element.style.transform = '';
+      element.style.transition = '';
     };
-  }, []);
+  }, [reducedMotion]);
 
+  const avatarSize = stacked ? 48 : 64;
   return (
-    <div ref={ref} style={styles.imageContainer}>
+    <View ref={frame} style={[styles.frame, stacked ? styles.landscape : styles.column]}>
       <Image
-        style={[styles.image, { width: width * 0.8, maxWidth: 540 }]}
+        style={StyleSheet.absoluteFill}
         source={require('@assets/me.webp')}
+        accessibilityLabel='Looking out over the ocean from a balcony'
         contentFit='cover'
-        transition={1000}
+        contentPosition={{ left: '78%', top: '50%' }}
+        priority='high'
+        transition={reducedMotion ? 0 : 1000}
       />
-      <Image style={[styles.avatar]} source={require('@assets/avatar.png')} contentFit='contain' transition={1000} />
-    </div>
+      <Image
+        style={[styles.avatar, { width: avatarSize, height: avatarSize }]}
+        source={require('@assets/avatar.png')}
+        accessibilityLabel="Hironori Sugiyama's avatar"
+        contentFit='contain'
+        transition={reducedMotion ? 0 : 1000}
+      />
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  imageContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    position: 'relative',
-    margin: 'auto',
-  },
-  image: {
-    borderRadius: 8,
-    aspectRatio: 16 / 9,
-  },
+  frame: { position: 'relative', overflow: 'hidden', borderRadius: 4 },
+  column: { flex: 0.94 },
+  landscape: { width: '100%', aspectRatio: 1.85 },
   avatar: {
     position: 'absolute',
-    top: 4,
-    left: 4,
-    width: 64,
-    height: 64,
-    borderRadius: 100,
+    top: 12,
+    left: 12,
+    borderRadius: 32,
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.9)',
   },
 });
