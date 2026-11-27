@@ -1,6 +1,7 @@
 import '@/style/global.css';
 
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 
 import { Inter_400Regular, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
 import { ThemeProvider } from 'expo-router/react-navigation';
@@ -48,7 +49,9 @@ export default function RootLayout() {
     pageview(pathname);
   }, [pathname]);
 
-  if (!fontLoaded && !fontError) {
+  // Web は静的書き出しの時点でフォントが読み込まれていないため待たない。
+  // 待つと全ページの HTML が空になり、JS を実行しないクローラーに本文が見えなくなる
+  if (Platform.OS !== 'web' && !fontLoaded && !fontError) {
     return null;
   }
 
