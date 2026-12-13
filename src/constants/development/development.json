@@ -45,7 +45,8 @@
     "description": "タスク管理アプリです。ジオフェンシグによる位置情報とプッシュ通知連携を行っています。写真を登録しておくとプッシュ通知にも表示できます。外部サービス連携(RestAPI)もプッシュ通知時に連携できます。",
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple116/v4/59/d4/f6/59d4f684-c137-0b37-42e5-368ef4424d87/AppIcon-1x_U007emarketing-0-7-0-85-220.png/217x0w.webp",
     "stores": {
-      "ios": "https://apps.apple.com/us/app/geotask-%E3%82%B8%E3%82%AA%E3%82%BF%E3%82%B9%E3%82%AF/id6446362733"
+      "ios": "https://apps.apple.com/us/app/geotask-%E3%82%B8%E3%82%AA%E3%82%BF%E3%82%B9%E3%82%AF/id6446362733",
+      "android": "https://play.google.com/store/apps/details?id=com.hiroapp.geotask"
     },
     "technology": ["react-native", "expo", "expo-router", "firebase", "native-base", "geofencing"]
   },

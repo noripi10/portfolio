@@ -1,5 +1,5 @@
 /**
- * my クイズ・GeoTask・ウェザリス・メモリスで共通の書式のプライバシーポリシーを組み立てる。
+ * my クイズ・ウェザリス・メモリスで共通の書式のプライバシーポリシーを組み立てる。
  * アプリごとに違うのは「個人情報の扱い」の本文だけなので、そこだけ受け取る。
  */
 export const simplePrivacy = ({ dataHandling, operator = false }: { dataHandling: string; operator?: boolean }) => `

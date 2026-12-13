@@ -1,5 +1,6 @@
 import type { ContactApp } from '@/constants/contact';
 
+import * as geotask from './geotask';
 import * as hashimaBus from './hashima-bus';
 import * as memoris from './memoris';
 import * as nurieMaker from './nurie-maker';
@@ -64,28 +65,8 @@ export const APP_POLICIES: Record<string, AppPolicies> = {
   geotask: {
     appName: 'GeoTask',
     contactApp: 'geotask',
-    privacy: simplePrivacy({
-      dataHandling:
-        '本アプリでは、全てのデータを安全なクラウドサービス(Firebase)に保存しております。他者からそのデータを閲覧および編集できないようなセキュリティ対策を行なっております。',
-    }),
-    terms: simpleTerms({
-      appName: 'GeoTask',
-      slug: 'geotask',
-      contactApp: 'geotask',
-      about: [
-        '本アプリは、登録した場所に近づいたときなどにプッシュ通知でお知らせするタスク管理アプリです。位置情報（ジオフェンス）、プッシュ通知、写真の登録、外部サービスとの連携（REST API）の機能があります。',
-      ],
-      data: [
-        '利用者が登録したタスク、場所、写真などのデータは、クラウドサービス（Firebase）に保存します。登録する内容は、利用者ご自身の責任で管理してください。',
-        '外部サービスとの連携機能を使う場合、連携先の URL や送信する内容は利用者が設定します。連携先のサービスの利用条件は、各サービスの規約に従ってください。',
-      ],
-      disclaimers: [
-        '位置情報の精度、端末の省電力設定、OS の制限、通信状況などにより、通知が届かない、遅れる、または意図しない場所で届く場合があります。',
-        '外部サービスとの連携は、連携先のサービスの状態や設定内容によって正しく動作しない場合があります。連携によって生じた結果について、運営者は責任を負いません。',
-        '端末の故障、外部サービスの障害、サービスの終了などにより、登録したデータが失われる場合があります。',
-      ],
-      establishedAt: '2026年11月27日',
-    }),
+    privacy: geotask.privacy,
+    terms: geotask.terms,
   },
   weatheris: {
     appName: 'ウェザリス',
