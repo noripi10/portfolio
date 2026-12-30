@@ -57,6 +57,42 @@ for (const { slug, name, stores, status, contactApp } of projects) {
   });
 }
 
+test('画面を切り替えた後も画面幅を変えた後も選択背景がボタンに重なる', async ({ page }) => {
+  await page.route('https://**/*', (route) => route.abort());
+  await page.goto('/development/geotask');
+  const steps = page.getByRole('group', { name: 'GeoTaskの画面を切り替え' });
+  const selected = steps.getByRole('button', { pressed: true });
+  const expectAligned = () =>
+    expect
+      .poll(() =>
+        selected.evaluate((button) => {
+          const group = button.parentElement!;
+          const origin = group.getBoundingClientRect();
+          const rect = button.getBoundingClientRect();
+          const background = getComputedStyle(group, '::after');
+          return Math.max(
+            Math.abs(parseFloat(background.left) - (rect.left - origin.left)),
+            Math.abs(parseFloat(background.top) - (rect.top - origin.top)),
+            Math.abs(parseFloat(background.width) - rect.width),
+            Math.abs(parseFloat(background.height) - rect.height)
+          );
+        })
+      )
+      .toBeLessThan(1);
+
+  await expectAligned();
+  const last = steps.getByRole('button').last();
+  await last.click();
+  await expect(last).toHaveAttribute('aria-pressed', 'true');
+  await expectAligned();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expectAligned();
+  const first = steps.getByRole('button').first();
+  await first.press('Enter');
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  await expectAligned();
+});
+
 test('全アプリの紹介ページと関連リンクを静的HTMLから読み取れる', async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL: test.info().project.use.baseURL });
   try {
