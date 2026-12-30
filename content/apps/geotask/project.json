@@ -1,7 +1,7 @@
 {
   "name": "GeoTask",
   "slug": "geotask",
-  "description": "「スーパーに着いたら牛乳を買う」「家を出るときに荷物を持つ」。場所と用事をセットで登録すると、到着や出発に合わせて知らせてくれるリマインダーです。",
+  "description": "タスクを地図上に並べて、近くで済ませられる用事をひと目で確認。登録した場所に着いたときや離れたときに通知が届きます。",
   "url": "/images/geotask/icon.webp",
   "stores": {
     "ios": "https://apps.apple.com/jp/app/geotask-%E5%A0%B4%E6%89%80-%E4%BD%8D%E7%BD%AE%E6%83%85%E5%A0%B1%E3%83%AA%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%80%E3%83%BC/id6446362733",
