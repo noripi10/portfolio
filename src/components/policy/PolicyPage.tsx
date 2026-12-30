@@ -37,6 +37,7 @@ export const PolicyPage = ({ kind }: { kind: PolicyKind }) => {
       <Head>
         <title>{`${label} | ${policy.appName} | H.S`}</title>
         <meta name='description' content={`アプリ「${policy.appName}」の${label}です。`} />
+        {policy.status === 'draft' && <meta name='robots' content='noindex' />}
       </Head>
 
       <NativeText style={styles.appName}>{policy.appName}</NativeText>
@@ -54,6 +55,9 @@ export const PolicyPage = ({ kind }: { kind: PolicyKind }) => {
         )}
         <Link href={policy.contactApp ? `/contact?app=${policy.contactApp}` : '/contact'} style={linkStyle}>
           お問い合わせ
+        </Link>
+        <Link href={`/development/${app}`} style={linkStyle}>
+          {policy.appName}の紹介
         </Link>
         <Link href='/development' style={linkStyle}>
           Development に戻る

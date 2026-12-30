@@ -1,8 +1,9 @@
 import { Link } from 'expo-router';
 
-import { ExternalLink } from '@/components/ExternalLink';
-import Develop from '@/constants/development/development.json';
-import { APP_POLICIES, POLICY_LABELS, PolicyKind } from '@/constants/development/policies';
+import { projects } from '@/constants/development/catalog';
+import { APP_POLICIES, POLICY_LABELS, type PolicyKind } from '@/constants/development/policies';
+
+import { StoreLinks } from './StoreLinks.web';
 import './DevelopmentList.css';
 
 const POLICY_KINDS: PolicyKind[] = ['privacy', 'terms'];
@@ -10,9 +11,16 @@ const POLICY_KINDS: PolicyKind[] = ['privacy', 'terms'];
 export const DevelopmentList = () => {
   return (
     <div className='card-container'>
-      {Develop.map((item) => (
-        <div key={item.name} className='card'>
-          <h1 className='card-title'>{item.name}</h1>
+      {projects.map((item) => (
+        <div key={item.slug} className='card' lang='ja'>
+          <div className='card-heading'>
+            <h1 className='card-title'>{item.name}</h1>
+            {item.status !== 'published' && (
+              <span className='card-status' data-status={item.status}>
+                {item.status === 'draft' ? '下書き' : 'アーカイブ'}
+              </span>
+            )}
+          </div>
           <div className='card-image-container'>
             <img src={item.url} className='card-image' alt='' />
           </div>
@@ -24,25 +32,10 @@ export const DevelopmentList = () => {
               </code>
             ))}
           </div>
-          <div className='card-list'>
-            {Object.entries(item.stores).map(([key, href]) => (
-              <ExternalLink key={key} href={href}>
-                <img
-                  className={`card-store-img-${key}`}
-                  alt={key}
-                  src={
-                    key === 'ios'
-                      ? '/images/AppleStore.png'
-                      : key === 'android'
-                        ? '/images/GooglePlay.png'
-                        : key === 'chrome'
-                          ? '/images/Google-Chrome-Extensions.webp'
-                          : ''
-                  }
-                />
-              </ExternalLink>
-            ))}
-          </div>
+          <Link href={`/development/${item.slug}`} className='card-overview'>
+            {item.status === 'archived' ? '紹介を見る' : '使い方を見る'} <span aria-hidden='true'>→</span>
+          </Link>
+          <StoreLinks status={item.status} stores={item.stores} />
           <div className='card-list card-policy-links'>
             {POLICY_KINDS.filter((kind) => APP_POLICIES[item.slug]?.[kind]).map((kind) => (
               <Link key={kind} href={`/development/${item.slug}/${kind}`} style={policyLinkStyle}>

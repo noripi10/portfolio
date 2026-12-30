@@ -1,4 +1,4 @@
-import { simplePrivacy } from './simple-privacy';
+import { simplePrivacy } from '../../../src/constants/development/policies/simple-privacy';
 
 export const privacy = simplePrivacy({
   operator: true,

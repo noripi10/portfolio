@@ -1,0 +1,14 @@
+{
+  "name": "はしまバス",
+  "slug": "hashima-bus",
+  "description": "岐阜県羽島市とその周辺のバス時刻表を調べる非公式アプリです。いつものバス停を登録すると、次の2便と発車までの時間がひと目で分かります。",
+  "url": "/images/hashima-bus/icon.webp",
+  "stores": {
+    "ios": "https://apps.apple.com/jp/app/%E3%81%AF%E3%81%97%E3%81%BE%E3%83%90%E3%82%B9/id6836825964",
+    "android": "https://play.google.com/store/apps/details?id=com.hiroapp.hashimawarumap&hl=ja&gl=JP"
+  },
+  "technology": ["react-native", "expo", "expo-router", "maplibre", "gtfs", "heroui-native", "zustand", "mmkv"],
+  "status": "published",
+  "order": 10,
+  "contactApp": "hashimawarumap"
+}

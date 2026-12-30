@@ -17,7 +17,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'bunx serve dist --listen 3000',
+    command: 'bun run preview:web --listen 3000',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
   },

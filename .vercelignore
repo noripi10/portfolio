@@ -1,0 +1,7 @@
+content/local/
+.generated/
+.expo/
+.playwright-mcp/
+dist/
+test-results/
+.env*

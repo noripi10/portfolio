@@ -1,0 +1,14 @@
+{
+  "name": "メモリス",
+  "slug": "memoris",
+  "description": "手書きの文字と絵を一緒に残せるメモアプリです。メモは端末内に保存し、書いた日から探したり、画像にして持ち出したりできます。",
+  "url": "/images/memoris/icon.webp",
+  "stores": {
+    "ios": "https://apps.apple.com/jp/app/%E3%83%A1%E3%83%A2%E3%83%AA%E3%82%B9-%E6%89%8B%E6%9B%B8%E3%81%8D%E3%83%A1%E3%83%A2%E4%BD%9C%E6%88%90/id1547004806",
+    "android": "https://play.google.com/store/apps/details?id=com.hiroapp.handwritten&hl=ja&gl=JP"
+  },
+  "technology": ["react-native", "expo"],
+  "status": "published",
+  "order": 60,
+  "contactApp": "handwritten"
+}

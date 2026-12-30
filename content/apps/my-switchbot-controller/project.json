@@ -1,0 +1,13 @@
+{
+  "name": "My SwitchBot Controller",
+  "slug": "my-switchbot-controller",
+  "description": "パソコンで作業しながら、扇風機やテレビの電源を切り替えたい。そんなときにChromeのツールバーからSwitchBotの機器を操作できる拡張機能を作りました。",
+  "url": "/images/my-switchbot-controller/icon.png",
+  "stores": {
+    "chrome": "https://chromewebstore.google.com/detail/my-switchbot-controler/ajhnghbfoleadocfplnfkfnkcbcamehl"
+  },
+  "technology": ["react", "vite", "chakra-ui", "switchbot"],
+  "status": "published",
+  "order": 70,
+  "contactApp": "my-switchbot-controller"
+}

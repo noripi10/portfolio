@@ -1,0 +1,13 @@
+{
+  "name": "塗り絵メーカー",
+  "slug": "nurie-maker",
+  "description": "「塗り絵を描いて」と子どもに頼まれたとき、好きな写真を使えたらと思って作りました。自分だけの下絵を作って、指で塗ったり、紙に印刷したりして遊べます。",
+  "url": "/images/nurie-maker/icon.webp",
+  "stores": {
+    "ios": "https://apps.apple.com/jp/app/%E5%A1%97%E3%82%8A%E7%B5%B5%E3%83%A1%E3%83%BC%E3%82%AB%E3%83%BC/id6477786902"
+  },
+  "technology": ["react-native", "expo", "expo-router", "expo-module", "graphql", "gluestack-ui", "opencv", ".net"],
+  "status": "published",
+  "order": 20,
+  "contactApp": "coloringbookapp"
+}

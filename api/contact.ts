@@ -1,4 +1,5 @@
-import { CONTACT_APPS } from '../src/constants/contact';
+// Vercel の関数は Metro を通らないため、公開用の選択肢だけを読み込む。
+const CONTACT_APPS = require('../.generated/contacts.json') as { value: string; label: string }[];
 
 type ContactBody = {
   name?: unknown;

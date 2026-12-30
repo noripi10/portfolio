@@ -2,6 +2,7 @@ import { FormEvent, useRef, useState } from 'react';
 import { useTheme } from 'expo-router/react-navigation';
 
 import { CONTACT_APPS } from '@/constants/contact';
+import { useHydrated } from '@/hooks/useHydrated';
 import { Turnstile, TurnstileHandle } from '@/components/turnstile/Turnstile.web';
 import './ContactForm.css';
 
@@ -39,10 +40,11 @@ const postContact = async (payload: Record<string, string>): Promise<string | nu
 
 export const ContactForm = ({ initialApp }: { initialApp?: string }) => {
   const theme = useTheme();
-  const defaultApp = toContactApp(initialApp);
+  const defaultApp = toContactApp(useHydrated() ? initialApp : undefined);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [app, setApp] = useState(defaultApp);
+  const [selectedApp, setSelectedApp] = useState<string>();
+  const app = selectedApp ?? defaultApp;
   const [message, setMessage] = useState('');
   const [website, setWebsite] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
@@ -59,7 +61,7 @@ export const ContactForm = ({ initialApp }: { initialApp?: string }) => {
   const clearForm = () => {
     setName('');
     setEmail('');
-    setApp(defaultApp);
+    setSelectedApp(undefined);
     setMessage('');
     setWebsite('');
   };
@@ -118,7 +120,7 @@ export const ContactForm = ({ initialApp }: { initialApp?: string }) => {
 
       <label>
         対象アプリ
-        <select name='app' value={app} onChange={(event) => setApp(event.target.value)}>
+        <select name='app' value={app} onChange={(event) => setSelectedApp(event.target.value)}>
           {CONTACT_APPS.map((item) => (
             <option key={item.value} value={item.value}>
               {item.label}

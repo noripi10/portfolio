@@ -5,6 +5,8 @@ node_modules/
 
 # Expo
 .expo/
+.generated/
+content/local/
 dist/
 web-build/
 

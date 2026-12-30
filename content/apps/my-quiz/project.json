@@ -1,0 +1,22 @@
+{
+  "name": "my クイズ",
+  "slug": "my-quiz",
+  "description": "写真と答えを組み合わせて作る、わが家だけのクイズ。まだ文字が読めない子どもも、写真を見て日本語で答えられるようにしました。",
+  "url": "/images/my-quiz/icon.webp",
+  "stores": {
+    "ios": "https://apps.apple.com/jp/app/my-%E3%82%AF%E3%82%A4%E3%82%BA/id1598134285"
+  },
+  "technology": [
+    "react-native",
+    "expo",
+    "expo-router",
+    "hasura",
+    "firebase",
+    "graphql",
+    "native-base",
+    "voice recognition"
+  ],
+  "status": "published",
+  "order": 30,
+  "contactApp": "quizapp"
+}
