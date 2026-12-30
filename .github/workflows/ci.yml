@@ -15,7 +15,8 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Playwright 1.59 の Chromium が対応する Ubuntu に固定する。
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       HUSKY: '0'
