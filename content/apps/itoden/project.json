@@ -1,0 +1,11 @@
+{
+  "name": "いとでん",
+  "slug": "itoden",
+  "description": "家族や仲間と、ボタンを押している間だけ話せるiPhone用のトランシーバーです。話しながら、位置を共有しているメンバーの場所を地図で確認できます。",
+  "url": "/images/itoden/icon.webp",
+  "stores": {},
+  "technology": ["react-native", "expo", "cloudflare-workers"],
+  "status": "published",
+  "order": 0,
+  "contactApp": "itoden"
+}
