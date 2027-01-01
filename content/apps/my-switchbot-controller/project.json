@@ -6,7 +6,7 @@
   "stores": {
     "chrome": "https://chromewebstore.google.com/detail/my-switchbot-controler/ajhnghbfoleadocfplnfkfnkcbcamehl"
   },
-  "technology": ["react", "vite", "chakra-ui", "switchbot"],
+  "technology": ["manifest-v3", "service-worker", "switchbot-api", "react", "vite"],
   "status": "published",
   "order": 70,
   "contactApp": "my-switchbot-controller"

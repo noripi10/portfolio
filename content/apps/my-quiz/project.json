@@ -6,16 +6,7 @@
   "stores": {
     "ios": "https://apps.apple.com/jp/app/my-%E3%82%AF%E3%82%A4%E3%82%BA/id1598134285"
   },
-  "technology": [
-    "react-native",
-    "expo",
-    "expo-router",
-    "hasura",
-    "firebase",
-    "graphql",
-    "native-base",
-    "voice recognition"
-  ],
+  "technology": ["react-native", "speech-recognition", "hasura", "graphql", "firebase"],
   "status": "published",
   "order": 30,
   "contactApp": "quizapp"
