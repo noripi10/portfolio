@@ -4,7 +4,7 @@
   "description": "今いる場所や地図で選んだ地点の天気を調べるアプリです。3時間ごとの気温、湿度、降水確率を一覧にして、出発と帰りの空模様を見比べられるようにしました。",
   "url": "/images/weatheris/icon.webp",
   "stores": {},
-  "technology": ["react-native", "expo", "firebase"],
+  "technology": ["react-native", "openweathermap", "react-native-maps", "cloud-functions"],
   "status": "archived",
   "order": 50,
   "contactApp": "weatheris"

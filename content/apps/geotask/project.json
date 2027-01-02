@@ -7,7 +7,7 @@
     "ios": "https://apps.apple.com/jp/app/geotask-%E5%A0%B4%E6%89%80-%E4%BD%8D%E7%BD%AE%E6%83%85%E5%A0%B1%E3%83%AA%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%80%E3%83%BC/id6446362733",
     "android": "https://play.google.com/store/apps/details?id=com.hiroapp.geotask&hl=ja&gl=JP"
   },
-  "technology": ["react-native", "expo", "expo-router", "firebase", "native-base", "geofencing"],
+  "technology": ["react-native", "geofencing", "swiftui", "widgetkit", "app-intents", "firestore"],
   "status": "published",
   "order": 40,
   "contactApp": "geotask"
